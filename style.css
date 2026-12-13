@@ -51,7 +51,11 @@ h3 { font-size: 1.05rem; margin: 1.6em 0 0.3em; }
 .logo { display: block; width: 100%; max-width: 560px; height: auto; margin: 4px auto 0; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45)); }
 .pitch { font-size: 1.3rem; line-height: 1.4; margin: 6px auto 22px; max-width: 26ch; }
 
-/* Eigener App-Store-Knopf (kein nachgeladenes Badge) */
+/* Store-Knöpfe nebeneinander, auf schmalen Bildschirmen untereinander */
+.stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.stores .appstore { min-width: 214px; }
+
+/* Eigene Store-Knöpfe für App Store und Google Play (keine nachgeladenen Badges) */
 .appstore {
   display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 8px 22px 8px 16px;
   background: #000; color: #fff; border: 1px solid #a6a6a6; border-radius: 13px;
@@ -65,6 +69,8 @@ h3 { font-size: 1.05rem; margin: 1.6em 0 0.3em; }
 .appstore span { display: flex; flex-direction: column; line-height: 1.05; }
 .appstore small { font-size: 12px; font-weight: 500; letter-spacing: 0.01em; }
 .appstore b { font-size: 25px; font-weight: 600; letter-spacing: -0.01em; }
+.playstore small { font-size: 11px; letter-spacing: 0.04em; }
+.playstore svg { width: 26px; height: 26px; margin-top: 0; }
 .facts { margin: 14px 0 0; color: var(--muted); font: 14px/1.5 var(--sans); }
 .facts span, .nw { white-space: nowrap; }
 .facts .free { color: var(--accent); font-weight: 600; }
