@@ -12,23 +12,39 @@ body {
   margin: 0; color: var(--ink); font: 17px/1.6 var(--serif); overflow-wrap: break-word;
   background: transparent; position: relative; min-height: 100vh;
 }
-/* Low-Poly-Hintergrund: das Titelbild des Spiels, hinter der ganzen Seite stark abgedunkelt (fest, scrollt nicht mit) */
+/* Hintergrund: das Titelbild des Spiels (seit 1.5 im Abendlook), hinter der ganzen Seite stark abgedunkelt (fest, scrollt nicht mit) */
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
-  background: linear-gradient(rgba(21, 17, 28, 0.84), rgba(21, 17, 28, 0.9)), url("media/bg_title.jpg") center 30% / cover no-repeat;
+  background: linear-gradient(rgba(21, 17, 28, 0.84), rgba(21, 17, 28, 0.9)), url("media/bg_abend.jpg") center 30% / cover no-repeat;
 }
-/* Startseite: oben das Titelbild in voller Farbe (Abendhimmel, Berge, Heldin), läuft nach unten ins Dunkle aus */
+/* Startseite: oben das Titelbild in voller Farbe (Abendhimmel, Burg), läuft nach unten ins Dunkle aus */
 .sky {
   position: absolute; top: 0; left: 0; right: 0; z-index: -1; pointer-events: none;
   height: clamp(600px, 158vw, 1000px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent); mask-image: linear-gradient(to bottom, #000 62%, transparent);
   background:
     linear-gradient(to bottom, rgba(21, 17, 28, 0.25) 0%, rgba(21, 17, 28, 0) 18%, rgba(21, 17, 28, 0.12) 45%,
       rgba(21, 17, 28, 0.72) 74%, rgba(21, 17, 28, 0.9) 100%),
-    url("media/bg_title.jpg") center 12% / cover no-repeat;
+    url("media/bg_abend.jpg") center top / cover no-repeat;
+}
+/* Breite Fenster: die Querfassung des Titelbilds */
+@media (min-width: 760px) {
+  body::before { background-image: linear-gradient(rgba(21, 17, 28, 0.84), rgba(21, 17, 28, 0.9)), url("media/bg_abend_quer.jpg"); }
+  .sky {
+    background-image:
+      linear-gradient(to bottom, rgba(21, 17, 28, 0.25) 0%, rgba(21, 17, 28, 0) 18%, rgba(21, 17, 28, 0.12) 45%,
+        rgba(21, 17, 28, 0.72) 74%, rgba(21, 17, 28, 0.9) 100%),
+      url("media/bg_abend_quer.jpg");
+  }
 }
 .home .pitch, .home .facts { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75), 0 2px 14px rgba(0, 0, 0, 0.55); }
-.home .facts { color: var(--ink); }
-.home .lang a[aria-current] { background: rgba(21, 17, 28, 0.6); }
+/* dunkles Feld hinter Untertitel und Kurzfakten, damit sie auf dem gemalten Bild lesbar bleiben */
+.home .pitch, .home .facts { width: fit-content; background: rgba(21, 17, 28, 0.72); border-radius: 12px; }
+.home .pitch { max-width: 32ch; text-wrap: balance; padding: 8px 18px; margin-top: 12px; margin-bottom: 18px; }
+.home .facts { color: var(--ink); padding: 6px 16px; margin: 16px auto 0; }
+.home .lang { background: rgba(21, 17, 28, 0.72); border-radius: 10px; }
+.home .lang a { color: var(--ink); }
+.home .lang a[aria-current] { background: rgba(232, 183, 94, 0.28); }
 main { max-width: 720px; margin: 0 auto; padding: 12px 16px 40px; }
 img, video { max-width: 100%; }
 a { color: var(--link); }
@@ -48,7 +64,7 @@ h3 { font-size: 1.05rem; margin: 1.6em 0 0.3em; }
 /* Kopf der Startseite */
 .hero { text-align: center; }
 .hero h1 { margin: 0; }
-.logo { display: block; width: 100%; max-width: 560px; height: auto; margin: 4px auto 0; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45)); }
+.logo { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45)); }
 .pitch { font-size: 1.3rem; line-height: 1.4; margin: 6px auto 22px; max-width: 26ch; }
 
 /* Store-Knöpfe nebeneinander, auf schmalen Bildschirmen untereinander */
@@ -85,11 +101,13 @@ h3 { font-size: 1.05rem; margin: 1.6em 0 0.3em; }
 }
 .media figcaption { margin-top: 10px; text-align: center; color: var(--muted); font: 14px/1.4 var(--sans); }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; }
-.shots a:first-child { grid-column: 1 / -1; }
+.shots a:first-child, .shots a:last-child { grid-column: 1 / -1; }
 .shots img {
   display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
   border-radius: 10px; border: 1px solid var(--line);
 }
+
+.shots a:last-child img { aspect-ratio: auto; }  /* Kartenbild ist höher als 4:3 */
 
 /* Beschreibung und Stichpunkte */
 .features { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 10px; }
@@ -105,6 +123,7 @@ h3 { font-size: 1.05rem; margin: 1.6em 0 0.3em; }
 .features b { display: block; color: var(--ink); font-size: 17px; }
 @media (min-width: 600px) {
   .features { grid-template-columns: 1fr 1fr; }
+  .features li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* Hinweis auf Unterseiten (z. B. englischer Hinweis über Impressum/Datenschutz) */
